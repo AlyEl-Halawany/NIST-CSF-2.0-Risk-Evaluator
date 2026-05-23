@@ -1,0 +1,168 @@
+Asset Name,Type,Description,Owner,Department,Location,Criticality,Business Value
+Production Web Server 01,hardware,Primary web application server hosting customer portal,John Smith,IT Infrastructure,Data Center A - Rack 12,critical,5
+Production Web Server 02,hardware,Secondary web application server for load balancing,John Smith,IT Infrastructure,Data Center A - Rack 13,critical,5
+Production Web Server 03,hardware,Tertiary web application server for redundancy,John Smith,IT Infrastructure,Data Center B - Rack 05,high,4
+Database Server - Primary,hardware,Main PostgreSQL database server for production,Jane Doe,Database Administration,Data Center A - Rack 08,critical,5
+Database Server - Replica,hardware,Read replica for database load distribution,Jane Doe,Database Administration,Data Center B - Rack 09,high,4
+Database Server - Backup,hardware,Backup database server for disaster recovery,Jane Doe,Database Administration,Data Center C - Rack 03,high,4
+Email Server - Exchange,hardware,Microsoft Exchange server for corporate email,Mike Johnson,IT Operations,On-Premise Server Room A,high,4
+Email Server - Relay,hardware,SMTP relay server for outbound email,Mike Johnson,IT Operations,On-Premise Server Room A,medium,3
+File Server - Documents,hardware,Network attached storage for company documents,Sarah Williams,IT Support,On-Premise Server Room B,high,4
+File Server - Media,hardware,Storage server for marketing and media files,Sarah Williams,IT Support,On-Premise Server Room B,medium,3
+Application Server 01,hardware,Java application server for internal tools,David Wilson,Development,Data Center A - Rack 15,high,4
+Application Server 02,hardware,Node.js application server for API services,David Wilson,Development,Data Center A - Rack 16,high,4
+Load Balancer - Primary,hardware,Main load balancer for traffic distribution,Mike Johnson,IT Security,Data Center A - Network DMZ,critical,5
+Load Balancer - Secondary,hardware,Backup load balancer for failover,Mike Johnson,IT Security,Data Center B - Network DMZ,high,4
+Firewall - Perimeter,hardware,Edge firewall for external traffic filtering,Mike Johnson,IT Security,Data Center A - Network DMZ,critical,5
+Firewall - Internal,hardware,Internal firewall for network segmentation,Mike Johnson,IT Security,Data Center A - Core Network,high,4
+VPN Gateway - Primary,hardware,Main VPN concentrator for remote access,Mike Johnson,IT Security,Data Center A - Network DMZ,high,4
+VPN Gateway - Backup,hardware,Backup VPN gateway for redundancy,Mike Johnson,IT Security,Data Center B - Network DMZ,medium,3
+Network Switch - Core 01,hardware,Core network switch for primary datacenter,Robert Garcia,Network Operations,Data Center A - Network Core,critical,5
+Network Switch - Core 02,hardware,Core network switch for secondary datacenter,Robert Garcia,Network Operations,Data Center B - Network Core,critical,5
+Backup Server - Veeam,hardware,Veeam backup server for VM backups,John Smith,IT Infrastructure,Data Center A - Rack 20,high,4
+Storage Array - SAN 01,hardware,Fiber channel SAN for production storage,Jane Doe,Storage Administration,Data Center A - Storage,critical,5
+Virtualization Host 01,hardware,VMware ESXi host for production VMs,John Smith,IT Infrastructure,Data Center A - Rack 25,critical,5
+Virtualization Host 02,hardware,VMware ESXi host for production VMs,John Smith,IT Infrastructure,Data Center A - Rack 26,critical,5
+Domain Controller 01,hardware,Primary Active Directory domain controller,Mike Johnson,IT Security,Data Center A - Rack 30,critical,5
+Domain Controller 02,hardware,Secondary AD domain controller for redundancy,Mike Johnson,IT Security,Data Center B - Rack 15,critical,5
+DNS Server - Primary,hardware,Primary DNS server for internal resolution,Robert Garcia,Network Operations,Data Center A - Rack 31,high,4
+DNS Server - Secondary,hardware,Secondary DNS server for redundancy,Robert Garcia,Network Operations,Data Center B - Rack 16,high,4
+Monitoring Server - Nagios,hardware,Network and server monitoring system,John Smith,IT Infrastructure,Data Center A - Rack 35,high,4
+Log Server - Splunk,hardware,Centralized logging and SIEM server,Mike Johnson,IT Security,Data Center A - Rack 36,high,4
+Employee Laptops - Standard,hardware,Standard issue laptops for employees (150 units),Sarah Williams,IT Support,Distributed - Various Offices,medium,3
+Employee Laptops - Executive,hardware,Premium laptops for executives (15 units),Sarah Williams,IT Support,Distributed - Executive Offices,high,3
+Mobile Devices - iPhones,hardware,Company-issued iPhones for staff (100 units),Sarah Williams,IT Support,Distributed - Mobile Users,medium,3
+CRM Software - Salesforce,software,Customer relationship management platform,Tom Brown,Sales Operations,Cloud - Salesforce,critical,5
+ERP System - SAP,software,Enterprise resource planning system,Lisa Anderson,Finance,On-Premise - App Server,critical,5
+HR Management System - Workday,software,Human resources and payroll platform,Emily Davis,Human Resources,Cloud - Workday,high,4
+Project Management - Jira,software,Agile project management and issue tracking,David Wilson,Development,Cloud - Atlassian,high,4
+Collaboration - Microsoft 365,software,Office productivity and collaboration suite,Mike Johnson,IT Operations,Cloud - Microsoft,critical,5
+Collaboration - Slack,software,Team messaging and communication platform,Sarah Williams,IT Support,Cloud - Slack,high,4
+Version Control - GitHub Enterprise,software,Source code repository and version control,David Wilson,Development,Cloud - GitHub,critical,5
+CI/CD - Jenkins,software,Continuous integration and deployment platform,David Wilson,Development,On-Premise - App Server,high,4
+Security - Crowdstrike,software,Endpoint detection and response platform,Mike Johnson,IT Security,Cloud - Crowdstrike,critical,5
+Antivirus - Symantec,software,Endpoint antivirus protection,Mike Johnson,IT Security,On-Premise - Managed,high,4
+Database - PostgreSQL,software,Open source relational database,Jane Doe,Database Administration,On-Premise - DB Server,critical,5
+Database - MongoDB,software,NoSQL document database,Jane Doe,Database Administration,Cloud - MongoDB Atlas,high,4
+Web Server - Nginx,software,Web server and reverse proxy,John Smith,IT Infrastructure,On-Premise - Web Servers,high,4
+Container Orchestration - Kubernetes,software,Container orchestration platform,David Wilson,Development,Cloud - AWS EKS,critical,5
+Cloud Platform - AWS,service,Amazon Web Services cloud infrastructure,John Smith,IT Infrastructure,Cloud - AWS,critical,5
+Cloud Platform - Azure,service,Microsoft Azure cloud services,John Smith,IT Infrastructure,Cloud - Azure,high,4
+CDN - Cloudflare,service,Content delivery network and DDoS protection,Robert Garcia,Network Operations,Cloud - Cloudflare,high,4
+Payment Gateway - Stripe,service,Online payment processing,Tom Brown,Sales Operations,Cloud - Stripe,critical,5
+Analytics - Google Analytics,service,Web analytics and reporting,Jennifer Martinez,Marketing,Cloud - Google,high,4
+Customer Support - Zendesk,service,Customer support ticketing system,Tom Brown,Customer Success,Cloud - Zendesk,high,4
+Video Conferencing - Zoom,service,Video meeting and webinar platform,Sarah Williams,IT Support,Cloud - Zoom,high,4
+Identity Provider - Okta,service,Single sign-on and identity management,Mike Johnson,IT Security,Cloud - Okta,critical,5
+Customer Database - Production,data,Primary customer information database,Jane Doe,Data Management,Database Server - Primary,critical,5
+Financial Records - Accounting,data,General ledger and financial transactions,Lisa Anderson,Finance,ERP System,critical,5
+Financial Records - Payroll,data,Employee payroll and compensation data,Emily Davis,Human Resources,HR System,critical,5
+Employee Records - HR,data,Personnel files and employment records,Emily Davis,Human Resources,HR System,critical,5
+Sales Data - CRM,data,Sales pipeline and customer interactions,Tom Brown,Sales Operations,CRM System,high,4
+Sales Data - Orders,data,Order history and transaction records,Tom Brown,Sales Operations,ERP System,critical,5
+Marketing Data - Campaigns,data,Marketing campaign performance data,Jennifer Martinez,Marketing,Marketing Automation,high,4
+Product Data - Inventory,data,Inventory levels and warehouse data,Lisa Anderson,Operations,ERP System,critical,5
+Source Code - Main Application,data,Primary application source code repository,David Wilson,Development,GitHub Enterprise,critical,5
+Source Code - Mobile Apps,data,iOS and Android application code,David Wilson,Development,GitHub Enterprise,critical,5
+Configuration Data - Infrastructure,data,Infrastructure as code and configurations,John Smith,IT Infrastructure,GitHub Enterprise,critical,5
+Backup Data - Full Backups,data,Complete system and database backups,John Smith,IT Infrastructure,Backup Server,critical,5
+Log Data - Security,data,Security events and audit logs,Mike Johnson,IT Security,SIEM Server,critical,5
+Compliance Documents - SOC2,data,SOC2 audit reports and evidence,Mike Johnson,IT Security,Document Storage,critical,5
+Compliance Documents - GDPR,data,GDPR compliance documentation,Lisa Anderson,Legal,Document Storage,critical,5
+Contracts - Customer,data,Customer agreements and MSAs,Tom Brown,Sales Operations,Document Storage,critical,5
+Alice Johnson - SOC Analyst,people,Security operations center analyst,Robert Garcia,IT Security,Office - SOC,critical,5
+Bob Martinez - SOC Analyst,people,Security operations center analyst,Robert Garcia,IT Security,Office - SOC,critical,5
+Carol White - SOC Lead,people,Lead security analyst and team coordinator,Robert Garcia,IT Security,Office - SOC,critical,5
+David Chen - Threat Hunter,people,Advanced threat hunting specialist,Robert Garcia,IT Security,Office - SOC,critical,5
+Emma Rodriguez - Incident Responder,people,Security incident response specialist,Robert Garcia,IT Security,Office - SOC,critical,5
+Frank Thompson - SIEM Engineer,people,SIEM platform engineer and analyst,Robert Garcia,IT Security,Office - SOC,critical,5
+Sarah Kim - Backend Engineer,people,Senior backend software engineer,David Wilson,Development,Office - Development,critical,5
+Michael Brown - Backend Engineer,people,Backend software engineer,David Wilson,Development,Office - Development,critical,5
+Jessica Lee - Backend Engineer,people,Backend software engineer,David Wilson,Development,Office - Development,critical,5
+Daniel Park - Backend Engineer,people,Senior backend software engineer,David Wilson,Development,Office - Development,critical,5
+Rachel Green - Backend Engineer,people,Backend software engineer,David Wilson,Development,Office - Development,critical,5
+Thomas Anderson - Backend Lead,people,Backend engineering team lead,David Wilson,Development,Office - Development,critical,5
+Jennifer Lopez - Backend Engineer,people,Backend software engineer,David Wilson,Development,Office - Development,critical,5
+Kevin Nguyen - Backend Engineer,people,Senior backend software engineer,David Wilson,Development,Office - Development,critical,5
+Amanda Taylor - Backend Engineer,people,Backend software engineer,David Wilson,Development,Office - Development,critical,5
+Christopher Davis - Backend Engineer,people,Backend software engineer,David Wilson,Development,Office - Development,critical,5
+Michelle Wilson - Frontend Engineer,people,Senior frontend developer,David Wilson,Development,Office - Development,high,4
+Ryan Miller - Frontend Engineer,people,Frontend developer,David Wilson,Development,Office - Development,high,4
+Laura Garcia - Frontend Engineer,people,Frontend developer,David Wilson,Development,Office - Development,high,4
+Brandon Moore - Frontend Lead,people,Frontend engineering team lead,David Wilson,Development,Office - Development,high,4
+Stephanie Jackson - Frontend Engineer,people,Senior frontend developer,David Wilson,Development,Office - Development,high,4
+Justin Harris - Frontend Engineer,people,Frontend developer,David Wilson,Development,Office - Development,high,4
+Nicole Martin - Mobile Developer,people,Senior iOS developer,David Wilson,Development,Office - Development,high,4
+Andrew Thompson - Mobile Developer,people,Android developer,David Wilson,Development,Office - Development,high,4
+Melissa Robinson - Mobile Developer,people,iOS developer,David Wilson,Development,Office - Development,high,4
+Joshua Clark - Mobile Lead,people,Mobile development team lead,David Wilson,Development,Office - Development,high,4
+Ashley Lewis - Mobile Developer,people,Android developer,David Wilson,Development,Office - Development,high,4
+Matthew Walker - Mobile Developer,people,iOS developer,David Wilson,Development,Office - Development,high,4
+James Peterson - DevOps Engineer,people,Senior DevOps engineer,John Smith,IT Infrastructure,Office - Operations,critical,5
+Elizabeth Hall - DevOps Engineer,people,DevOps engineer,John Smith,IT Infrastructure,Office - Operations,critical,5
+Robert Young - DevOps Lead,people,DevOps team lead,John Smith,IT Infrastructure,Office - Operations,critical,5
+Mary Allen - Site Reliability Engineer,people,SRE and infrastructure specialist,John Smith,IT Infrastructure,Office - Operations,critical,5
+William King - Cloud Architect,people,Cloud infrastructure architect,John Smith,IT Infrastructure,Office - Operations,critical,5
+Linda Wright - Infrastructure Engineer,people,Infrastructure automation engineer,John Smith,IT Infrastructure,Office - Operations,critical,5
+Charles Scott - DBA,people,Senior database administrator,Jane Doe,Database Administration,Office - Operations,critical,5
+Patricia Green - DBA,people,Database administrator,Jane Doe,Database Administration,Office - Operations,critical,5
+Joseph Adams - DBA Lead,people,Database administration team lead,Jane Doe,Database Administration,Office - Operations,critical,5
+Barbara Baker - Data Engineer,people,Data pipeline engineer,Jane Doe,Database Administration,Office - Operations,critical,5
+Thomas Nelson - Network Engineer,people,Senior network engineer,Robert Garcia,Network Operations,Office - Operations,high,4
+Nancy Carter - Network Engineer,people,Network engineer,Robert Garcia,Network Operations,Office - Operations,high,4
+Richard Mitchell - Network Lead,people,Network operations team lead,Robert Garcia,Network Operations,Office - Operations,high,4
+Susan Perez - Network Engineer,people,Network engineer,Robert Garcia,Network Operations,Office - Operations,high,4
+Mark Roberts - IT Support Specialist,people,Senior helpdesk technician,Sarah Williams,IT Support,Office - Support,high,4
+Lisa Turner - IT Support Specialist,people,Desktop support specialist,Sarah Williams,IT Support,Office - Support,high,4
+Steven Phillips - IT Support Lead,people,IT support team lead,Sarah Williams,IT Support,Office - Support,high,4
+Karen Campbell - IT Support Specialist,people,Helpdesk technician,Sarah Williams,IT Support,Office - Support,high,4
+Paul Parker - IT Support Specialist,people,Desktop support specialist,Sarah Williams,IT Support,Office - Support,high,4
+Sandra Evans - IT Support Specialist,people,Helpdesk technician,Sarah Williams,IT Support,Office - Support,high,4
+Donald Edwards - IT Support Specialist,people,Desktop support specialist,Sarah Williams,IT Support,Office - Support,high,4
+Betty Collins - IT Support Specialist,people,Helpdesk technician,Sarah Williams,IT Support,Office - Support,high,4
+George Stewart - Enterprise Sales Rep,people,Senior enterprise sales representative,Tom Brown,Sales Operations,Office - Sales,high,4
+Dorothy Sanchez - Enterprise Sales Rep,people,Enterprise sales representative,Tom Brown,Sales Operations,Office - Sales,high,4
+Kenneth Morris - Enterprise Sales Rep,people,Enterprise sales representative,Tom Brown,Sales Operations,Office - Sales,high,4
+Helen Rogers - Enterprise Sales Lead,people,Enterprise sales team lead,Tom Brown,Sales Operations,Office - Sales,high,4
+Edward Reed - Enterprise Sales Rep,people,Senior enterprise sales representative,Tom Brown,Sales Operations,Office - Sales,high,4
+Margaret Cook - Enterprise Sales Rep,people,Enterprise sales representative,Tom Brown,Sales Operations,Office - Sales,high,4
+Jason Morgan - SMB Sales Rep,people,Small business sales representative,Tom Brown,Sales Operations,Office - Sales,medium,3
+Deborah Bell - SMB Sales Rep,people,Small business sales representative,Tom Brown,Sales Operations,Office - Sales,medium,3
+Ryan Murphy - SMB Sales Lead,people,SMB sales team lead,Tom Brown,Sales Operations,Office - Sales,medium,3
+Kimberly Bailey - SMB Sales Rep,people,Small business sales representative,Tom Brown,Sales Operations,Office - Sales,medium,3
+Jeffrey Rivera - SMB Sales Rep,people,Small business sales representative,Tom Brown,Sales Operations,Office - Sales,medium,3
+Donna Cooper - SMB Sales Rep,people,Small business sales representative,Tom Brown,Sales Operations,Office - Sales,medium,3
+Eric Richardson - Customer Success Manager,people,Senior customer success manager,Tom Brown,Customer Success,Office - Support,high,4
+Sharon Cox - Customer Success Manager,people,Customer success manager,Tom Brown,Customer Success,Office - Support,high,4
+Gregory Howard - Customer Success Lead,people,Customer success team lead,Tom Brown,Customer Success,Office - Support,high,4
+Michelle Ward - Customer Success Manager,people,Customer success manager,Tom Brown,Customer Success,Office - Support,high,4
+Brian Torres - Customer Success Manager,people,Senior customer success manager,Tom Brown,Customer Success,Office - Support,high,4
+Cynthia Peterson - Customer Success Manager,people,Customer success manager,Tom Brown,Customer Success,Office - Support,high,4
+Ronald Gray - Digital Marketing Specialist,people,Senior digital marketing specialist,Jennifer Martinez,Marketing,Office - Marketing,high,4
+Kathleen Ramirez - Digital Marketing Specialist,people,Digital marketing specialist,Jennifer Martinez,Marketing,Office - Marketing,high,4
+Anthony James - Marketing Lead,people,Digital marketing team lead,Jennifer Martinez,Marketing,Office - Marketing,high,4
+Shirley Watson - SEO Specialist,people,Search engine optimization specialist,Jennifer Martinez,Marketing,Office - Marketing,high,4
+Timothy Brooks - Content Strategist,people,Content marketing strategist,Jennifer Martinez,Marketing,Office - Marketing,medium,3
+Angela Kelly - Content Writer,people,Content writer and copywriter,Jennifer Martinez,Marketing,Office - Marketing,medium,3
+Daniel Sanders - Recruiter,people,Senior technical recruiter,Emily Davis,Human Resources,Office - HR,high,4
+Rebecca Price - Recruiter,people,Technical recruiter,Emily Davis,Human Resources,Office - HR,high,4
+Gary Bennett - Recruiting Lead,people,Talent acquisition team lead,Emily Davis,Human Resources,Office - HR,high,4
+Christine Wood - Recruiter,people,Technical recruiter,Emily Davis,Human Resources,Office - HR,high,4
+Scott Barnes - HR Operations Specialist,people,HR operations and payroll specialist,Emily Davis,Human Resources,Office - HR,high,4
+Janet Ross - HR Operations Lead,people,HR operations team lead,Emily Davis,Human Resources,Office - HR,high,4
+Raymond Henderson - Accountant,people,Senior accountant,Lisa Anderson,Finance,Office - Finance,critical,5
+Carolyn Coleman - Accountant,people,Staff accountant,Lisa Anderson,Finance,Office - Finance,critical,5
+Frank Jenkins - Controller,people,Financial controller,Lisa Anderson,Finance,Office - Finance,critical,5
+Evelyn Perry - Accountant,people,Staff accountant,Lisa Anderson,Finance,Office - Finance,critical,5
+Dennis Powell - Financial Analyst,people,Senior financial analyst,Lisa Anderson,Finance,Office - Finance,high,4
+Catherine Long - Financial Analyst,people,Financial analyst,Lisa Anderson,Finance,Office - Finance,high,4
+Patrick Patterson - Legal Counsel,people,Senior corporate counsel,Lisa Anderson,Legal,Office - Legal,critical,5
+Debra Hughes - Legal Counsel,people,Corporate counsel,Lisa Anderson,Legal,Office - Legal,critical,5
+Carl Flores - Compliance Officer,people,Chief compliance officer,Lisa Anderson,Legal,Office - Legal,critical,5
+Christine Washington - Legal Counsel,people,Corporate counsel,Lisa Anderson,Legal,Office - Legal,critical,5
+John Anderson - CEO,people,Chief Executive Officer,Board of Directors,Executive,Office - Executive Floor,critical,5
+Maria Rodriguez - CFO,people,Chief Financial Officer,John Anderson,Executive,Office - Executive Floor,critical,5
+David Thompson - CTO,people,Chief Technology Officer,John Anderson,Executive,Office - Executive Floor,critical,5
+Jennifer Martinez - CMO,people,Chief Marketing Officer,John Anderson,Executive,Office - Executive Floor,critical,5
+Robert Garcia - CISO,people,Chief Information Security Officer,John Anderson,Executive,Office - Executive Floor,critical,5
+Emily Davis - CHRO,people,Chief Human Resources Officer,John Anderson,Executive,Office - Executive Floor,critical,5

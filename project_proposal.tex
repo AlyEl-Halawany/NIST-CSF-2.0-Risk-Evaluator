@@ -1,0 +1,245 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{listings}
+
+% Color definitions
+\definecolor{titleblue}{RGB}{59,130,246}
+\definecolor{sectionblue}{RGB}{96,165,250}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{NIST CSF 2.0 Auto Evaluator}
+\lhead{Project Proposal}
+\rfoot{Page \thepage}
+
+% Title formatting
+\titleformat{\section}{\Large\bfseries\color{titleblue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{sectionblue}}{\thesubsection}{1em}{}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\begin{document}
+
+% Title Page
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge\bfseries\color{titleblue} NIST CSF 2.0 Auto Evaluator\par}
+    \vspace{0.5cm}
+    {\Large\bfseries Project Proposal\par}
+    \vspace{2cm}
+    
+    {\Large\bfseries Automated Cybersecurity Compliance Assessment \\ and Risk Management Platform\par}
+    \vspace{3cm}
+    
+    {\large
+    \textbf{Team Members:}\\
+    Aly ElHalawany\\
+    Hamza Azzam\\
+    }
+    \vspace{2cm}
+    
+    {\large
+    \textbf{Domain:} GRC (Governance, Risk, and Compliance)\\
+    \textbf{Submission Date:} December 6, 2025\\
+    }
+    
+    \vfill
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Problem Statement}
+
+Organizations face significant challenges in maintaining cybersecurity compliance with the NIST Cybersecurity Framework (CSF) 2.0. Manual assessment processes are:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Time-consuming:} Traditional compliance assessments require weeks or months of manual review
+    \item \textbf{Error-prone:} Human evaluation of hundreds of security controls leads to inconsistencies
+    \item \textbf{Resource-intensive:} Organizations need specialized cybersecurity experts to conduct assessments
+    \item \textbf{Difficult to track:} Monitoring compliance over time and identifying trends is challenging
+    \item \textbf{Reactive rather than proactive:} Manual processes don't provide real-time risk visibility
+\end{itemize}
+
+These challenges leave organizations vulnerable to cyber threats and non-compliant with industry standards, potentially resulting in security breaches, regulatory penalties, and reputational damage.
+
+\section{Selected Domain}
+
+\textbf{GRC (Governance, Risk, and Compliance)} with strong emphasis on \textbf{IR (Information Risk Management)}
+
+This project addresses the critical intersection of governance, risk management, and compliance in cybersecurity, specifically focusing on:
+
+\begin{itemize}[leftmargin=*]
+    \item Automated compliance assessment against NIST CSF 2.0 framework
+    \item Real-time risk identification and quantification
+    \item Asset-based threat modeling and vulnerability management
+    \item Continuous monitoring and compliance tracking
+\end{itemize}
+
+\section{Proposed Features}
+
+\subsection{Business Profile Setup}
+\begin{itemize}[leftmargin=*]
+    \item Interactive questionnaire to assess organizational risk profile
+    \item Domain-specific risk multiplier calculation
+    \item Customized assessment based on business context
+\end{itemize}
+
+\subsection{Automated NIST CSF 2.0 Evaluation}
+\begin{itemize}[leftmargin=*]
+    \item Comprehensive assessment of all 6 NIST CSF functions (GOVERN, IDENTIFY, PROTECT, DETECT, RESPOND, RECOVER)
+    \item 100+ security control questions with guidance tooltips
+    \item Real-time compliance scoring and gap analysis
+    \item Quick assessment mode for rapid evaluations
+\end{itemize}
+
+\subsection{Asset Management \& Risk Assessment}
+\begin{itemize}[leftmargin=*]
+    \item Complete asset inventory management (hardware, software, data, personnel)
+    \item Asset criticality classification
+    \item CSV import/export functionality for bulk asset management
+    \item Asset-specific threat and vulnerability tracking
+\end{itemize}
+
+\subsection{AI-Powered Threat Analysis}
+\begin{itemize}[leftmargin=*]
+    \item Automated vulnerability detection using AI analysis
+    \item Webhook integration for external security intelligence
+    \item Threat categorization (cyber, physical, human, system)
+    \item Likelihood and impact assessment
+\end{itemize}
+
+\subsection{Risk Calculation \& Prioritization}
+\begin{itemize}[leftmargin=*]
+    \item Automated risk scoring based on likelihood $\times$ impact
+    \item Risk level classification (Critical, High, Medium, Low)
+    \item Asset criticality adjustment for risk levels
+    \item Risk matrix visualization (5$\times$5 heatmap)
+\end{itemize}
+
+\subsection{Interactive Dashboard}
+\begin{itemize}[leftmargin=*]
+    \item Real-time compliance score visualization
+    \item Executive summary generation
+    \item Historical trend analysis
+    \item Top risky assets identification
+    \item Critical risk alerts
+\end{itemize}
+
+\subsection{Comprehensive Risk Review}
+\begin{itemize}[leftmargin=*]
+    \item Detailed gap analysis with remediation steps
+    \item NIST CSF function-based risk breakdown
+    \item Recommended actions for each identified risk
+    \item Actionable remediation roadmap
+\end{itemize}
+
+\subsection{Reporting \& Analytics}
+\begin{itemize}[leftmargin=*]
+    \item Compliance trend charts
+    \item Risk distribution analysis
+    \item Assessment history tracking
+    \item Export capabilities for audit purposes
+\end{itemize}
+
+\section{Tools/Technologies to be Used}
+
+\subsection{Frontend Technologies}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{React 19.2.3:} Modern UI framework for building interactive interfaces
+    \item \textbf{Vite 7.3.0:} Fast build tool and development server
+    \item \textbf{TailwindCSS 4.1.18:} Utility-first CSS framework for responsive design
+    \item \textbf{Framer Motion 12.23.26:} Animation library for smooth UI transitions
+    \item \textbf{Recharts 3.6.0:} Data visualization library for charts and graphs
+    \item \textbf{Lucide React 0.562.0:} Icon library for consistent UI elements
+    \item \textbf{React Router DOM 7.11.0:} Client-side routing
+\end{itemize}
+
+\subsection{Data Processing}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{XLSX 0.18.5:} Excel file parsing for NIST CSF data and asset imports
+    \item \textbf{JavaScript ES6+:} Modern JavaScript for business logic
+\end{itemize}
+
+\subsection{Development Tools}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{PostCSS 8.5.6:} CSS processing
+    \item \textbf{Autoprefixer 10.4.23:} CSS vendor prefixing
+    \item \textbf{ESLint:} Code quality and consistency
+\end{itemize}
+
+\subsection{Data Storage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{LocalStorage:} Client-side data persistence
+    \item \textbf{Context API:} State management across components
+\end{itemize}
+
+\subsection{External Integrations}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Webhook API:} Integration with external threat intelligence systems
+    \item \textbf{CSV Import/Export:} Data interchange with other security tools
+\end{itemize}
+
+\subsection{Framework \& Standards}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{NIST Cybersecurity Framework 2.0:} Core compliance framework
+    \item \textbf{Risk Management Methodologies:} Industry-standard risk calculation formulas
+\end{itemize}
+
+\section{Project Architecture}
+
+\begin{verbatim}
+Frontend (React + Vite)
+    ↓
+Context API (State Management)
+    ↓
+Data Processing Layer (NIST CSF Parser, Risk Calculator)
+    ↓
+LocalStorage (Persistence) + External Webhooks (AI Analysis)
+\end{verbatim}
+
+\section{Expected Outcomes}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Reduced Assessment Time:} From weeks to hours for complete NIST CSF 2.0 compliance evaluation
+    \item \textbf{Improved Accuracy:} Automated calculations eliminate human error in risk scoring
+    \item \textbf{Better Visibility:} Real-time dashboard provides instant compliance status
+    \item \textbf{Actionable Insights:} Automated remediation recommendations guide security improvements
+    \item \textbf{Continuous Monitoring:} Track compliance trends over time
+    \item \textbf{Cost Savings:} Reduce dependency on external consultants for compliance assessments
+\end{enumerate}
+
+\section{Project Timeline}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Phase 1:} Business profile and NIST CSF evaluation engine \checkmark
+    \item \textbf{Phase 2:} Asset management and threat modeling \checkmark
+    \item \textbf{Phase 3:} AI-powered vulnerability analysis \checkmark
+    \item \textbf{Phase 4:} Dashboard and reporting \checkmark
+    \item \textbf{Phase 5:} Testing and refinement (Current)
+    \item \textbf{Phase 6:} Documentation and deployment
+\end{itemize}
+
+\vspace{1cm}
+
+\noindent\textbf{Submission Date:} December 6, 2025\\
+\textbf{Project Domain:} GRC (Governance, Risk, and Compliance) / IR (Information Risk Management)
+
+\end{document}

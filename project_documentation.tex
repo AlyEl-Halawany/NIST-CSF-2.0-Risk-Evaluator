@@ -1,0 +1,539 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, shadows, fit}
+
+% Color definitions
+\definecolor{titleblue}{RGB}{59,130,246}
+\definecolor{sectionblue}{RGB}{96,165,250}
+\definecolor{codebg}{RGB}{30,41,59}
+\definecolor{codetext}{RGB}{226,232,240}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{NIST CSF 2.0 Auto Evaluator}
+\lhead{Technical Documentation}
+\rfoot{Page \thepage}
+
+% Title formatting
+\titleformat{\section}{\Large\bfseries\color{titleblue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{sectionblue}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% Code listing setup
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\small\color{codetext},
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{sectionblue}
+}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\begin{document}
+
+% Title Page
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge\bfseries\color{titleblue} NIST CSF 2.0 Auto Evaluator\par}
+    \vspace{0.5cm}
+    {\Large\bfseries Technical Documentation\par}
+    \vspace{2cm}
+    
+    {\Large Automated Cybersecurity Compliance Assessment \\ and Risk Management Platform\par}
+    \vspace{3cm}
+    
+    {\large
+    \textbf{Authors:}\\
+    Aly ElHalawany\\
+    Hamza Azzam\\
+    }
+    \vspace{2cm}
+    
+    {\large
+    \textbf{Domain:} GRC (Governance, Risk, and Compliance)\\
+    \textbf{Academic Year:} 2025\\
+    }
+    
+    \vfill
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction \& Objective}
+
+\subsection{Project Overview}
+
+The \textbf{NIST CSF 2.0 Auto Evaluator} is an automated cybersecurity compliance assessment and risk management platform designed to streamline the process of evaluating organizational security posture against the NIST Cybersecurity Framework version 2.0. This web-based application addresses the critical need for efficient, accurate, and continuous cybersecurity compliance monitoring in modern organizations.
+
+\subsection{Project Objectives}
+
+The primary objectives of this project are:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Automate Compliance Assessment:} Eliminate manual, time-consuming evaluation processes by providing an automated assessment engine that evaluates 100+ NIST CSF 2.0 security controls
+    
+    \item \textbf{Enable Risk-Based Decision Making:} Implement sophisticated risk calculation algorithms that quantify cybersecurity risks based on asset criticality, threat likelihood, and potential impact
+    
+    \item \textbf{Provide Actionable Insights:} Generate automated remediation recommendations and executive summaries to guide security improvement initiatives
+    
+    \item \textbf{Support Asset-Based Risk Management:} Integrate comprehensive asset inventory management with threat modeling and vulnerability assessment
+    
+    \item \textbf{Enable Continuous Monitoring:} Track compliance trends over time and provide real-time visibility into organizational security posture
+\end{enumerate}
+
+\subsection{Problem Statement}
+
+Organizations across all sectors face mounting pressure to maintain robust cybersecurity programs while managing limited resources. The NIST Cybersecurity Framework has become the de facto standard for cybersecurity risk management, but traditional assessment methods present significant challenges:
+
+\begin{itemize}[leftmargin=*]
+    \item Manual assessments are time-intensive, often requiring weeks or months to complete
+    \item Human evaluation introduces inconsistencies across different assessors and time periods
+    \item Tracking compliance over time is difficult without automated systems
+    \item Risk quantification lacks standardization, leading to subjective risk assessments
+    \item Remediation guidance is often generic, not tailored to specific organizational contexts
+\end{itemize}
+
+This project addresses these challenges by providing an intelligent, automated platform that transforms cybersecurity compliance from a periodic burden into a continuous, data-driven process.
+
+\section{Theoretical Background}
+
+\subsection{NIST Cybersecurity Framework 2.0}
+
+The NIST Cybersecurity Framework (CSF) 2.0, published by the National Institute of Standards and Technology, provides a comprehensive structure for managing cybersecurity risks. The framework consists of six core functions:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{GOVERN (GV):} Establish and monitor organizational cybersecurity risk management strategy, expectations, and policy
+    \item \textbf{IDENTIFY (ID):} Understand organizational context, resources, and cybersecurity risks
+    \item \textbf{PROTECT (PR):} Implement appropriate safeguards to ensure delivery of critical services
+    \item \textbf{DETECT (DE):} Develop and implement activities to identify cybersecurity events
+    \item \textbf{RESPOND (RS):} Take action regarding detected cybersecurity incidents
+    \item \textbf{RECOVER (RC):} Maintain plans for resilience and restore capabilities impaired by cybersecurity incidents
+\end{enumerate}
+
+Each function contains multiple categories and subcategories that define specific security controls and outcomes. Our system evaluates compliance across all these dimensions.
+
+\subsection{Risk Management Principles}
+
+The application implements industry-standard risk management methodologies:
+
+\subsubsection{Risk Calculation Formula}
+
+\begin{equation}
+\text{Risk Score} = \text{Likelihood} \times \text{Impact} \times \text{Asset Criticality} \times \text{Control Weight}
+\end{equation}
+
+Where:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Likelihood:} Probability of threat occurrence (1-5 scale)
+    \item \textbf{Impact:} Potential damage if threat materializes (1-5 scale)
+    \item \textbf{Asset Criticality:} Business importance of affected asset (multiplier)
+    \item \textbf{Control Weight:} Importance of specific security control (from NIST CSF)
+\end{itemize}
+
+\subsubsection{Risk Classification}
+
+Risks are classified into four levels based on calculated scores:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Critical Risk} (Score $\geq$ 20): Immediate action required
+    \item \textbf{High Risk} (Score 15-19): Action required within 30 days
+    \item \textbf{Medium Risk} (Score 8-14): Action required within 90 days
+    \item \textbf{Low Risk} (Score $<$ 8): Monitor and review
+\end{itemize}
+
+\subsubsection{Gap Analysis Methodology}
+
+The system calculates compliance gaps using:
+
+\begin{equation}
+\text{Gap Score} = (\text{Max Maturity} - \text{Current Maturity}) \times \text{Domain Multiplier} \times \text{Control Weight}
+\end{equation}
+
+This formula ensures that gaps in critical domains and high-weight controls are appropriately prioritized.
+
+\subsection{Governance, Risk, and Compliance (GRC) Domain}
+
+This project operates within the GRC domain, which encompasses:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Governance:} Establishing policies, procedures, and oversight mechanisms
+    \item \textbf{Risk Management:} Identifying, assessing, and mitigating cybersecurity risks
+    \item \textbf{Compliance:} Ensuring adherence to regulatory requirements and industry standards
+\end{itemize}
+
+The GRC approach ensures that cybersecurity is integrated into overall business strategy and risk management processes, rather than being treated as a purely technical concern.
+
+\subsection{Asset-Based Risk Management}
+
+Modern cybersecurity recognizes that risks must be evaluated in the context of specific assets. Our system implements asset-based risk management by:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Asset Inventory:} Cataloging all organizational assets (hardware, software, data, personnel)
+    \item \textbf{Asset Valuation:} Assessing business criticality and value
+    \item \textbf{Threat Modeling:} Identifying threats specific to each asset type
+    \item \textbf{Vulnerability Assessment:} Detecting weaknesses that could be exploited
+    \item \textbf{Risk Aggregation:} Calculating overall organizational risk from individual asset risks
+\end{enumerate}
+
+\section{System Design \& Architecture}
+
+\subsection{High-Level Architecture}
+
+The NIST CSF 2.0 Auto Evaluator follows a modern single-page application (SPA) architecture with four main layers:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    layer/.style={rectangle, draw=sectionblue, fill=sectionblue!10, 
+                  text width=10cm, minimum height=1.2cm, align=center,
+                  rounded corners, drop shadow, thick},
+    arrow/.style={-{Stealth[length=3mm]}, thick, color=titleblue}
+]
+
+% Layers
+\node[layer] (presentation) {\textbf{Presentation Layer}\\
+    \small React Components: Dashboard | Evaluation | Assets | Risk Review};
+    
+\node[layer, below=of presentation] (state) {\textbf{Application State Layer}\\
+    \small Context API \& LocalStorage: User Profile | Assessments | Assets | History};
+    
+\node[layer, below=of state] (logic) {\textbf{Business Logic Layer}\\
+    \small Risk Calculation | Asset Analysis | Data Processing | Gap Analysis};
+    
+\node[layer, below=of logic] (data) {\textbf{Data Sources Layer}\\
+    \small NIST CSF Excel Files | LocalStorage Persistence | External Webhooks};
+
+% Arrows
+\draw[arrow] (presentation) -- (state);
+\draw[arrow] (state) -- (logic);
+\draw[arrow] (logic) -- (data);
+
+% Bidirectional arrows
+\draw[arrow] (state) -- (presentation);
+\draw[arrow] (logic) -- (state);
+\draw[arrow] (data) -- (logic);
+
+\end{tikzpicture}
+\caption{Four-Layer System Architecture}
+\label{fig:architecture}
+\end{figure}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Presentation Layer:} React-based user interface components
+    \item \textbf{Application State Layer:} Context API and LocalStorage for state management
+    \item \textbf{Business Logic Layer:} Risk calculation, asset analysis, and data processing
+    \item \textbf{Data Sources Layer:} NIST CSF data, LocalStorage persistence, and external webhooks
+\end{enumerate}
+
+\subsection{Component Architecture}
+
+\subsubsection{Core Components}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Login Component:} User authentication and session management
+    \item \textbf{Business Profile Setup:} Initial organizational risk profile configuration
+    \item \textbf{Dashboard:} Executive overview with compliance metrics and trends
+    \item \textbf{Evaluation Engine:} Interactive NIST CSF assessment interface
+    \item \textbf{Asset Management:} Comprehensive asset inventory and threat modeling
+    \item \textbf{Risk Review:} Detailed gap analysis and remediation recommendations
+\end{itemize}
+
+\subsection{Data Flow Architecture}
+
+The application follows a unidirectional data flow pattern:
+
+\begin{verbatim}
+User Interaction
+    ↓
+React Component (UI)
+    ↓
+Context API (State Management)
+    ↓
+Business Logic Functions
+    ↓
+Data Processing & Calculation
+    ↓
+LocalStorage Persistence
+    ↓
+UI Update (Re-render)
+\end{verbatim}
+
+\subsection{State Management Strategy}
+
+The application uses React Context API for centralized state management with the following data structure:
+
+\begin{itemize}[leftmargin=*]
+    \item User Profile Data (organization name, industry, business profile answers)
+    \item Assessment Data (NIST CSF questions, evaluation answers, domain multipliers)
+    \item Asset Data (asset inventory, threats per asset, risk calculations)
+    \item Historical Data (assessment history for trend analysis)
+\end{itemize}
+
+\subsection{Risk Calculation Engine}
+
+The risk calculation engine implements a multi-stage process:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.2cm and 2cm,
+    process/.style={rectangle, draw=titleblue, fill=titleblue!15, 
+                    text width=3.5cm, minimum height=1cm, align=center,
+                    rounded corners, thick},
+    decision/.style={diamond, draw=sectionblue, fill=sectionblue!15,
+                     text width=2.5cm, minimum height=1cm, align=center,
+                     aspect=2, thick},
+    result/.style={rectangle, draw=green!60!black, fill=green!10,
+                   text width=3.5cm, minimum height=0.8cm, align=center,
+                   rounded corners, thick},
+    arrow/.style={-{Stealth[length=2mm]}, thick}
+]
+
+% Stage 1
+\node[process] (input) {\textbf{User Input}\\NIST CSF Answers\\(0-4 scale)};
+\node[process, below=of input] (gap) {\textbf{Stage 1}\\Calculate Gap\\Max - Current};
+\node[process, below=of gap] (weight) {Apply Domain\\Multiplier \& Weight};
+
+% Stage 2
+\node[process, right=of weight] (asset) {\textbf{Stage 2}\\Asset Threat\\Assessment};
+\node[process, below=of asset] (risk) {Calculate\\Risk Score\\L × I};
+
+% Stage 3
+\node[process, below=of weight, yshift=-1.5cm] (aggregate) {\textbf{Stage 3}\\Aggregate\\All Risks};
+\node[decision, below=of aggregate] (classify) {Classify\\Risk Level};
+\node[result, below=of classify] (output) {\textbf{Output}\\Compliance Score\\Risk Levels\\Recommendations};
+
+% Arrows
+\draw[arrow] (input) -- (gap);
+\draw[arrow] (gap) -- (weight);
+\draw[arrow] (weight) -- (aggregate);
+\draw[arrow] (asset) -- (risk);
+\draw[arrow] (risk) -- (aggregate);
+\draw[arrow] (aggregate) -- (classify);
+\draw[arrow] (classify) -- (output);
+
+% Labels
+\node[right=0.3cm of gap, text=gray] {\small Gap Analysis};
+\node[right=0.3cm of asset, text=gray] {\small Asset Risk};
+\node[right=0.3cm of aggregate, text=gray] {\small Combine};
+
+\end{tikzpicture}
+\caption{Three-Stage Risk Calculation Process}
+\label{fig:risk_calculation}
+\end{figure}
+
+\textbf{Stage 1: Control Gap Analysis}
+
+For each NIST CSF control, the system calculates:
+\begin{lstlisting}[language=JavaScript]
+Current Maturity = User Answer (0-4 scale)
+Gap = Maximum Maturity (4) - Current Maturity
+Domain Multiplier = Business Profile Result
+Weighted Gap = Gap × Domain Multiplier × Control Weight
+\end{lstlisting}
+
+\textbf{Stage 2: Asset Risk Assessment}
+
+For each asset threat:
+\begin{lstlisting}[language=JavaScript]
+Risk Score = Likelihood × Impact
+Risk Level = Classify(Risk Score, Asset Criticality)
+Recommended Actions = Generate(Threat, Risk Level)
+\end{lstlisting}
+
+\textbf{Stage 3: Aggregate Risk Calculation}
+
+\begin{lstlisting}[language=JavaScript]
+Overall Risk = Aggregate(All Asset Risks, All Control Gaps)
+Compliance Score = (Total Current Maturity / Total Maximum Maturity) × 100
+\end{lstlisting}
+
+\section{Implementation Details}
+
+\subsection{Technology Stack}
+
+\subsubsection{Frontend Framework}
+\begin{itemize}[leftmargin=*]
+    \item React 19.2.3: Component-based UI development with hooks
+    \item Vite 7.3.0: Fast development server with hot module replacement
+    \item React Router DOM 7.11.0: Client-side routing and navigation
+\end{itemize}
+
+\subsubsection{Styling \& UI}
+\begin{itemize}[leftmargin=*]
+    \item TailwindCSS 4.1.18: Utility-first CSS framework
+    \item Framer Motion 12.23.26: Smooth animations and transitions
+    \item Lucide React 0.562.0: Consistent icon system
+\end{itemize}
+
+\subsubsection{Data Visualization}
+\begin{itemize}[leftmargin=*]
+    \item Recharts 3.6.0: Interactive charts (pie charts, area charts, heatmaps)
+\end{itemize}
+
+\subsubsection{Data Processing}
+\begin{itemize}[leftmargin=*]
+    \item XLSX 0.18.5: Excel file parsing for NIST CSF data import
+\end{itemize}
+
+\subsection{Key Algorithms}
+
+\subsubsection{Compliance Score Calculation}
+
+\begin{lstlisting}[language=JavaScript]
+const calculateComplianceScore = (answers) => {
+  const totalAnswered = Object.keys(answers).length;
+  const currentScore = Object.values(answers)
+    .reduce((sum, val) => sum + val, 0);
+  const maxScore = totalAnswered * 4;
+  return Math.round((currentScore / maxScore) * 100);
+};
+\end{lstlisting}
+
+\subsubsection{Risk Classification}
+
+\begin{lstlisting}[language=JavaScript]
+const classifyRisk = (riskScore, assetCriticality) => {
+  let level;
+  if (riskScore >= 20) level = 'critical';
+  else if (riskScore >= 15) level = 'high';
+  else if (riskScore >= 8) level = 'medium';
+  else level = 'low';
+  
+  if (assetCriticality === 'critical') {
+    if (level === 'medium') level = 'high';
+    if (level === 'low') level = 'medium';
+  }
+  
+  return level;
+};
+\end{lstlisting}
+
+\subsection{Data Models}
+
+\subsubsection{Asset Model}
+\begin{lstlisting}[language=JavaScript]
+{
+  id: String,
+  name: String,
+  type: String, // 'hardware' | 'software' | 'data' | 'personnel'
+  description: String,
+  owner: String,
+  department: String,
+  location: String,
+  criticality: String, // 'critical' | 'high' | 'medium' | 'low'
+  businessValue: Number,
+  threats: Array<Threat>
+}
+\end{lstlisting}
+
+\subsubsection{Threat Model}
+\begin{lstlisting}[language=JavaScript]
+{
+  name: String,
+  description: String,
+  category: String, // 'cyber' | 'physical' | 'human' | 'system'
+  likelihood: Number, // 1-5
+  impact: Number, // 1-5
+  riskScore: Number,
+  riskLevel: String,
+  existingControls: String,
+  recommendedActions: Array<String>
+}
+\end{lstlisting}
+
+\section{Screenshots \& Sample Output}
+
+\subsection{Login Screen}
+The authentication interface provides a clean, professional entry point with organization name and industry selection.
+
+\subsection{Business Profile Setup}
+Interactive questionnaire assesses organizational risk profile across different asset domains. Each "Yes" answer applies a risk multiplier to that domain.
+
+\textbf{Sample Output:}
+\begin{verbatim}
+Domain Multipliers Calculated:
+- Network Infrastructure: 1.5x
+- Cloud Services: 2.0x
+- Data Management: 1.8x
+- IoT Devices: 1.2x
+\end{verbatim}
+
+\subsection{Security Dashboard}
+The main dashboard displays key metrics including compliance score (67\%), critical risks (12), controls reviewed (87/100), and assessment status.
+
+\subsection{NIST CSF Evaluation Interface}
+Assessment questions with 5-level maturity scale (0-4) and contextual guidance tooltips for each control.
+
+\subsection{Asset Management Interface}
+Asset inventory table showing asset type, criticality, threat counts, and overall risk levels with action buttons.
+
+\subsection{Risk Review Dashboard}
+Comprehensive gap analysis showing function-level risk breakdown with specific remediation steps for each identified gap.
+
+\section{Limitations and Future Improvements}
+
+\subsection{Current Limitations}
+
+\subsubsection{Data Persistence}
+The application currently uses browser LocalStorage, which has constraints including browser-specific storage, limited capacity (5-10MB), and potential data loss if cache is cleared.
+
+\subsubsection{Collaboration Features}
+Single-user design without multi-user collaboration, role-based access control, or audit trails.
+
+\subsubsection{Integration Capabilities}
+Limited integration with existing enterprise security tools such as SIEM systems or vulnerability scanners.
+
+\subsection{Future Improvements}
+
+\subsubsection{Backend Infrastructure (High Priority)}
+Develop robust backend API with PostgreSQL database, RESTful API, multi-tenant architecture, and automated backup.
+
+\subsubsection{Multi-User Collaboration (High Priority)}
+Implement role-based access control, workflow management, and complete audit trail.
+
+\subsubsection{Advanced Analytics (Medium Priority)}
+Custom report builder, predictive risk modeling, benchmark comparisons, and executive dashboards.
+
+\subsubsection{Enterprise Integrations (Medium Priority)}
+Integration with SIEM systems, vulnerability scanners, ticketing systems, and GRC platforms.
+
+\section{Conclusion}
+
+The NIST CSF 2.0 Auto Evaluator represents a significant advancement in automated cybersecurity compliance assessment. By combining the rigor of the NIST Cybersecurity Framework with modern web technologies and intelligent automation, the system provides organizations with a powerful tool for managing cybersecurity risk.
+
+The current implementation successfully demonstrates core capabilities including automated assessment, risk calculation, asset management, and compliance tracking. The proposed roadmap addresses existing limitations with practical, achievable enhancements.
+
+This project serves as a foundation for next-generation GRC platforms that leverage automation, artificial intelligence, and user-centric design to make cybersecurity compliance more accessible, efficient, and effective for organizations of all sizes.
+
+\vspace{1cm}
+
+\noindent\textbf{Project Team:} Aly ElHalawany \& Hamza Azzam\\
+\textbf{Academic Year:} 2025\\
+\textbf{Domain:} Governance, Risk, and Compliance (GRC) / Information Risk Management (IR)
+
+\end{document}

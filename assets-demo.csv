@@ -1,0 +1,16 @@
+Asset Name,Type,Description,Owner,Department,Location,Criticality,Business Value
+Production Web Server,hardware,Main application server hosting customer-facing web applications,John Smith,IT Infrastructure,Data Center - Rack A3,critical,5
+Customer Database,data,Primary database containing customer information and transaction history,Jane Doe,Data Management,Cloud - AWS RDS,critical,5
+Email Server,hardware,Corporate email server for internal and external communications,Mike Johnson,IT Operations,On-Premise Server Room,high,4
+Employee Laptop Fleet,hardware,Standard issue laptops for all employees (50 units),Sarah Williams,IT Support,Distributed - Various Offices,medium,3
+CRM Software,software,Customer Relationship Management system for sales and support,Tom Brown,Sales Operations,Cloud - SaaS,high,4
+Financial Records,data,Accounting and financial transaction records,Lisa Anderson,Finance,Cloud - Encrypted Storage,critical,5
+Backup Server,hardware,Redundant backup system for disaster recovery,John Smith,IT Infrastructure,Data Center - Rack B2,high,4
+HR Management System,software,Employee records and payroll management platform,Emily Davis,Human Resources,Cloud - SaaS,high,4
+Network Firewall,hardware,Primary network security appliance,Mike Johnson,IT Security,Data Center - Network DMZ,critical,5
+Source Code Repository,data,Git repository containing all application source code,David Wilson,Development,Cloud - GitHub Enterprise,critical,5
+VPN Gateway,hardware,Remote access VPN for employees working from home,Mike Johnson,IT Security,Data Center - Network DMZ,high,4
+Marketing Website,service,Public-facing marketing and product information website,Jennifer Martinez,Marketing,Cloud - CDN,medium,3
+Customer Support Portal,service,Self-service portal for customer support tickets,Tom Brown,Customer Success,Cloud - AWS,high,4
+Mobile App Backend,software,API backend services for mobile applications,David Wilson,Development,Cloud - Kubernetes Cluster,critical,5
+Security Team,people,Dedicated cybersecurity team (5 members),Robert Garcia,IT Security,Office - Security Operations Center,critical,5
